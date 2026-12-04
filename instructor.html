@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassroomReserve | Instructor Portal</title>
+    <link rel="stylesheet" href="instructor.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+
+<div id="authScreen" class="auth-screen">
+    <div class="auth-image">
+        <div class="auth-overlay">
+            <div class="brand">
+                <i data-lucide="graduation-cap"></i>
+                <span>ClassroomReserve</span>
+            </div>
+
+            <div class="auth-message">
+                <h1>Find the perfect classroom for your next class.</h1>
+                <p>Reserve university classrooms easily, check availability, and manage your bookings in one place.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-content">
+        <div class="auth-box">
+
+            <div class="mobile-brand">
+                <i data-lucide="graduation-cap"></i>
+                ClassroomReserve
+            </div>
+
+            <div id="loginForm">
+                <h2>Instructor Login</h2>
+                <p class="muted">Welcome back! Sign in to your account.</p>
+
+                <form id="instructorLoginForm">
+                    <label>Employee ID or Email</label>
+                    <input type="text" id="loginEmail" name="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Enter your Employee ID or email" required>
+
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+
+                    <label class="remember-row">
+                        <input type="checkbox" id="rememberMe" checked>
+                        Remember me on this device
+                    </label>
+
+                    <div class="forgot-row">
+                        <button type="button" class="text-btn" id="showForgot">Forgot password?</button>
+                    </div>
+
+                    <button type="submit" class="btn-primary full-btn">
+                        Sign In
+                    </button>
+                </form>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <button type="button" class="text-btn" id="showRegister">
+                        Create Account
+                    </button>
+                </p>
+            </div>
+
+            <div id="forgotForm" class="hidden">
+                <h2>Forgot Password</h2>
+                <p class="muted" id="forgotHint">Enter your registered email. We will send you a 6-digit reset code.</p>
+
+                <form id="forgotRequestForm">
+                    <label>Email Address</label>
+                    <input type="email" id="forgotEmail" placeholder="Enter your email" required>
+
+                    <button type="submit" class="btn-primary full-btn">Send Reset Code</button>
+                </form>
+
+                <form id="forgotResetForm" class="hidden">
+                    <label>6-digit Code</label>
+                    <input type="text" id="forgotCode" inputmode="numeric" maxlength="6" placeholder="Enter the code from your email" required>
+
+                    <label>New Password</label>
+                    <input type="password" id="forgotNewPassword" minlength="8" placeholder="Create a strong password" autocomplete="new-password" required>
+                    <div class="pw-meter" data-for="forgotNewPassword" aria-live="polite"><div class="pw-bar"><span></span></div><div class="pw-label">Password strength</div><ul class="pw-rules"><li data-rule="len">At least 8 characters</li><li data-rule="upper">One uppercase letter (A-Z)</li><li data-rule="lower">One lowercase letter (a-z)</li><li data-rule="num">One number (0-9)</li><li data-rule="sym">One symbol (! @ # $ ...)</li></ul></div>
+
+                    <label>Confirm New Password</label>
+                    <input type="password" id="forgotConfirmPassword" minlength="8" placeholder="Confirm new password" required>
+
+                    <button type="submit" class="btn-primary full-btn">Reset Password</button>
+                </form>
+
+                <p class="auth-switch">
+                    Remembered it?
+                    <button type="button" class="text-btn" id="backToLogin">Back to Sign In</button>
+                </p>
+            </div>
+
+            <div id="registerForm" class="hidden">
+                <h2>Create Instructor Account</h2>
+                <p class="muted">Register to reserve university classrooms.</p>
+
+                <form id="instructorRegisterForm">
+                    <p class="req-note"><span class="req">*</span> Required information</p>
+
+                    <label>Full Name <span class="req" title="Required">*</span></label>
+                    <input type="text" id="regName" placeholder="Enter full name" required>
+
+                    <label>Employee ID <span class="req" title="Required">*</span></label>
+                    <input type="text" id="regEmployeeID" placeholder="Enter employee ID" required>
+
+                    <label>Department <span class="req" title="Required">*</span></label>
+                    <input type="text" id="regDepartment" placeholder="Enter department" required>
+
+                    <label>Email Address <span class="req" title="Required">*</span></label>
+                    <input type="email" id="regEmail" placeholder="Enter email address" required>
+
+                    <label>Contact Number <span class="opt">(optional - N/A if empty)</span></label>
+                    <input type="tel" id="regContact" placeholder="Enter contact number">
+
+                    <label>Password <span class="req" title="Required">*</span></label>
+                    <input type="password" id="regPassword" placeholder="Create a strong password" autocomplete="new-password" required minlength="8">
+                    <div class="pw-meter" data-for="regPassword" aria-live="polite"><div class="pw-bar"><span></span></div><div class="pw-label">Password strength</div><ul class="pw-rules"><li data-rule="len">At least 8 characters</li><li data-rule="upper">One uppercase letter (A-Z)</li><li data-rule="lower">One lowercase letter (a-z)</li><li data-rule="num">One number (0-9)</li><li data-rule="sym">One symbol (! @ # $ ...)</li></ul></div>
+
+                    <label>Confirm Password <span class="req" title="Required">*</span></label>
+                    <input type="password" id="regConfirmPassword" placeholder="Confirm password" required>
+
+                    <button type="submit" class="btn-primary full-btn">
+                        Create Account
+                    </button>
+                </form>
+
+                <p class="auth-switch">
+                    Already registered?
+                    <button type="button" class="text-btn" id="showLogin">
+                        Sign In
+                    </button>
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ================= MAIN APPLICATION ================= -->
+
+<div id="appScreen" class="app hidden">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i data-lucide="graduation-cap"></i>
+            <div>
+                <h2>ClassroomReserve</h2>
+                <span>Instructor Portal</span>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-label">MAIN MENU</p>
+
+            <button class="nav-item active" data-page="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-item" data-page="classrooms">
+                <i data-lucide="door-open"></i>
+                <span>Browse Classrooms</span>
+            </button>
+
+            <button class="nav-item" data-page="calendar">
+                <i data-lucide="calendar-days"></i>
+                <span>Room Calendar</span>
+            </button>
+
+            <button class="nav-item" data-page="reservation">
+                <i data-lucide="calendar-plus"></i>
+                <span>Make Reservation</span>
+            </button>
+
+            <button class="nav-item" data-page="myReservations">
+                <i data-lucide="calendar-check"></i>
+                <span>My Reservations</span>
+            </button>
+
+            <button class="nav-item" data-page="history">
+                <i data-lucide="history"></i>
+                <span>Reservation History</span>
+            </button>
+
+            <button class="nav-item" data-page="notifications">
+                <i data-lucide="bell"></i>
+                <span>Notifications</span>
+                <span class="nav-count hidden" id="notificationCount">0</span>
+            </button>
+
+            <button class="nav-item" data-page="feedback">
+                <i data-lucide="message-square-warning"></i>
+                <span>Report / Feedback</span>
+            </button>
+
+            <p class="menu-label">ACCOUNT</p>
+
+            <button class="nav-item" data-page="manual">
+                <i data-lucide="book-open"></i>
+                <span>User Manual</span>
+            </button>
+
+            <button class="nav-item" data-page="profile">
+                <i data-lucide="user-round"></i>
+                <span>My Profile</span>
+            </button>
+
+            <button class="nav-item" id="logoutBtn">
+                <i data-lucide="log-out"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+
+        <div class="sidebar-footer">
+            <i data-lucide="building-2"></i>
+            <span>Classroom Reservation System</span>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOP NAVIGATION -->
+
+        <header class="topbar">
+            <button class="icon-btn menu-toggle" id="menuToggle">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <div class="breadcrumb">
+                <span>Instructor Portal</span>
+                <i data-lucide="chevron-right"></i>
+                <strong id="pageTitle">Dashboard</strong>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-btn" data-page="notifications">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="user-info">
+                    <div class="avatar" id="topAvatar">I</div>
+                    <div class="user-details">
+                        <strong id="topUserName">Instructor</strong>
+                        <span>Instructor</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTAINER -->
+
+        <div class="page-container">
+
+            <!-- ================= DASHBOARD ================= -->
+
+            <section class="page active" id="page-dashboard">
+
+                <div class="welcome-banner">
+                    <div>
+                        <span class="welcome-tag">INSTRUCTOR DASHBOARD</span>
+                        <h1>Welcome, <span id="welcomeName">Instructor</span>!</h1>
+                        <p>Reserve and manage your university classrooms easily.</p>
+                        <button class="btn-light" data-page="classrooms">
+                            Browse Classrooms
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="welcome-icon">
+                        <i data-lucide="school"></i>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i data-lucide="calendar-clock"></i>
+                        </div>
+                        <div>
+                            <span>Upcoming Bookings</span>
+                            <h2 id="statUpcoming">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i data-lucide="calendar-check"></i>
+                        </div>
+                        <div>
+                            <span>Total Bookings</span>
+                            <h2 id="statTotal">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i data-lucide="bell"></i>
+                        </div>
+                        <div>
+                            <span>Notifications</span>
+                            <h2 id="statNotifications">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i data-lucide="door-open"></i>
+                        </div>
+                        <div>
+                            <span>Available Rooms</span>
+                            <h2 id="statRooms">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Available Classrooms</h2>
+                        <p>Explore classrooms for your next activity.</p>
+                    </div>
+                    <button class="btn-outline" data-page="classrooms">View All</button>
+                </div>
+
+                <div class="room-grid" id="dashboardRooms">
+                    <div class="empty-state">Loading classrooms...</div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Upcoming Reservations</h2>
+                        <p>Check your latest classroom bookings.</p>
+                    </div>
+                    <button class="btn-outline" data-page="myReservations">View All</button>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Classroom</th>
+                                    <th>Purpose</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboardReservations">
+                                <tr><td colspan="5" class="empty-cell">Loading reservations...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ================= CLASSROOMS ================= -->
+
+            <section class="page" id="page-classrooms">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Browse Classrooms</h1>
+                        <p>Find a classroom that matches your requirements.</p>
+                    </div>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="search" id="roomSearch" placeholder="Search classroom...">
+                    </div>
+
+                    <select id="buildingFilter">
+                        <option value="">All Buildings</option>
+                    </select>
+
+                    <select id="capacityFilter">
+                        <option value="">Any Capacity</option>
+                        <option value="30">30+ Students</option>
+                        <option value="40">40+ Students</option>
+                        <option value="50">50+ Students</option>
+                    </select>
+                </div>
+
+                <div class="room-grid" id="classroomList">
+                    <div class="empty-state">Loading classrooms...</div>
+                </div>
+
+            </section>
+
+            <!-- ================= ROOM CALENDAR ================= -->
+
+            <section class="page" id="page-calendar">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Room Calendar</h1>
+                        <p>Check classroom schedules and availability.</p>
+                    </div>
+                </div>
+
+                <div class="calendar-controls">
+                    <select id="calendarRoom">
+                        <option value="">Select Classroom</option>
+                    </select>
+
+                    <input type="date" id="calendarDate">
+
+                    <button class="btn-primary" id="checkCalendarBtn">
+                        <i data-lucide="search"></i>
+                        Check Schedule
+                    </button>
+                </div>
+
+                <div class="calendar-legend">
+                    <span><i class="legend-dot available"></i> Available</span>
+                    <span><i class="legend-dot booked"></i> Reserved</span>
+                    <span><i class="legend-dot done"></i> Completed</span>
+                    <span><i class="legend-dot selected"></i> Selected</span>
+                </div>
+
+                <div class="calendar-card">
+                    <div class="calendar-header">
+                        <h3 id="calendarHeading">Classroom Schedule</h3>
+                        <span id="calendarRoomName">Select a room</span>
+                    </div>
+
+                    <div id="timeSlotContainer" class="time-slot-container">
+                        <div class="empty-state">
+                            Select a classroom and date to see available time slots.
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ================= RESERVATION FORM ================= -->
+
+            <section class="page" id="page-reservation">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Make Reservation</h1>
+                        <p>Complete the form to reserve a classroom.</p>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <form id="reservationForm">
+
+                        <div class="form-section-title">
+                            <i data-lucide="door-open"></i>
+                            Classroom Information
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label>Select Classroom *</label>
+                                <select id="reserveRoom" required>
+                                    <option value="">Choose a classroom</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Number of Students *</label>
+                                <input type="number" id="reserveStudents" min="1" required placeholder="Enter student count">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Subject Units *</label>
+                                <select id="reserveUnits" required>
+                                    <option value="1">1 unit (1 hour)</option>
+                                    <option value="2">2 units (2 hours)</option>
+                                    <option value="3" selected>3 units (3 hours)</option>
+                                    <option value="4">4 units (4 hours)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Total Hours (automatic)</label>
+                                <input type="text" id="reserveTotalHours" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Start Time *</label>
+                                <input type="time" id="reserveStart" required>
+                            </div>
+
+                            <div class="form-group full">
+                                <label>Class Dates * <span class="muted">(click one or more days your subject meets)</span></label>
+                                <div id="datePicker" class="date-picker"></div>
+                            </div>
+
+                            <div class="form-group full">
+                                <label>Schedule (time is divided automatically by units)</label>
+                                <div id="schedulePreview" class="schedule-preview"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">
+                            <i data-lucide="clipboard-list"></i>
+                            Reservation Details
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label>Subject / Course *</label>
+                                <input type="text" id="reserveSubject" placeholder="Enter subject or course" required>
+                            </div>
+
+                            <div class="form-group full">
+                                <label>Purpose of Reservation *</label>
+                                <select id="reservePurpose" required>
+                                    <option value="">Select purpose</option>
+                                    <option value="Regular Class">Regular Class</option>
+                                    <option value="Lecture">Lecture</option>
+                                    <option value="Laboratory Activity">Laboratory Activity</option>
+                                    <option value="Meeting">Meeting</option>
+                                    <option value="Seminar">Seminar</option>
+                                    <option value="Examination">Examination</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full">
+                                <label>Additional Notes</label>
+                                <textarea id="reserveNotes" rows="4" placeholder="Enter additional information..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="availability-notice">
+                            <i data-lucide="info"></i>
+                            Your reservation will be automatically confirmed if the classroom is available.
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn-outline">Clear Form</button>
+                            <button type="submit" class="btn-primary">
+                                Confirm Reservation
+                                <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </section>
+
+            <!-- ================= MY RESERVATIONS ================= -->
+
+            <section class="page" id="page-myReservations">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>My Reservations</h1>
+                        <p>View and manage your classroom bookings.</p>
+                    </div>
+
+                    <button class="btn-primary" data-page="reservation">
+                        <i data-lucide="plus"></i>
+                        New Reservation
+                    </button>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="search" id="reservationSearch" placeholder="Search reservation...">
+                    </div>
+
+                    <select id="reservationStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Pending">Pending approval</option>
+                    </select>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Reservation ID</th>
+                                    <th>Classroom</th>
+                                    <th>Subject</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Purpose</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="myReservationsList">
+                                <tr><td colspan="8" class="empty-cell">Loading reservations...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ================= HISTORY ================= -->
+
+            <section class="page" id="page-history">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Reservation History</h1>
+                        <p>Completed reservations are listed first. Cancelled ones are kept separately below.</p>
+                    </div>
+                    <div class="heading-actions">
+                        <button class="btn-outline danger-outline hidden" id="deleteArchivedHistoryBtn">Move All Archived to Trash</button>
+                        <button class="btn-outline danger-outline hidden" id="emptyTrashHistoryBtn">Empty Trash</button>
+                    </div>
+                </div>
+
+                <div class="view-tabs">
+                    <button type="button" class="view-tab active" data-hist-view="active">History</button>
+                    <button type="button" class="view-tab" data-hist-view="archived">Archived</button>
+                    <button type="button" class="view-tab" data-hist-view="trash">Trash</button>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Completed Reservations <span class="history-count" id="historyDoneCount">0</span></h2>
+                        <p>Classes and activities that have already taken place.</p>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Reservation ID</th>
+                                    <th>Classroom</th>
+                                    <th>Subject</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Purpose</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyList">
+                                <tr><td colspan="8" class="empty-cell">Loading history...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Cancelled Reservations <span class="history-count" id="historyCancelledCount">0</span></h2>
+                        <p>Bookings you cancelled.</p>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Reservation ID</th>
+                                    <th>Classroom</th>
+                                    <th>Subject</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Purpose</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cancelledList">
+                                <tr><td colspan="8" class="empty-cell">Loading history...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ================= NOTIFICATIONS ================= -->
+
+            <section class="page" id="page-notifications">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Notifications</h1>
+                        <p>Stay updated with your classroom reservations.</p>
+                    </div>
+                    <div class="heading-actions">
+                        <button class="btn-outline" id="markAllReadBtn">Mark All as Read</button>
+                        <button class="btn-outline danger-outline hidden" id="deleteArchivedNotifsBtn">Move All Archived to Trash</button>
+                        <button class="btn-outline danger-outline hidden" id="emptyTrashNotifsBtn">Empty Trash</button>
+                    </div>
+                </div>
+
+                <div class="view-tabs">
+                    <button type="button" class="view-tab active" data-notif-view="active">Inbox</button>
+                    <button type="button" class="view-tab" data-notif-view="archived">Archived</button>
+                    <button type="button" class="view-tab" data-notif-view="trash">Trash</button>
+                </div>
+
+                <div class="notification-list" id="notificationList">
+                    <div class="empty-state">Loading notifications...</div>
+                </div>
+
+            </section>
+
+            <!-- ================= REPORT / FEEDBACK ================= -->
+
+            <section class="page" id="page-feedback">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Report / Feedback</h1>
+                        <p>Report a problem with a classroom or send feedback. The administrator will receive it.</p>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <form id="feedbackForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Type *</label>
+                                <select id="feedbackType" required>
+                                    <option value="Problem Report">Problem Report</option>
+                                    <option value="Feedback">Feedback</option>
+                                    <option value="Suggestion">Suggestion</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Classroom <span class="muted">(optional)</span></label>
+                                <select id="feedbackRoom">
+                                    <option value="">Not about a specific classroom</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full">
+                                <label>Title *</label>
+                                <input type="text" id="feedbackTitle" maxlength="120" placeholder="e.g. Projector not working" required>
+                            </div>
+
+                            <div class="form-group full">
+                                <label>Message *</label>
+                                <textarea id="feedbackMessage" rows="5" maxlength="2000" placeholder="Describe the problem or share your feedback..." required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn-outline">Clear</button>
+                            <button type="submit" class="btn-primary">
+                                Send to Administrator
+                                <i data-lucide="send"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Submissions</h2>
+                        <p>Track what you sent and read the administrator's reply.</p>
+                    </div>
+                </div>
+
+                <div class="feedback-list" id="feedbackList">
+                    <div class="empty-state">Loading...</div>
+                </div>
+
+            </section>
+
+            <!-- ================= USER MANUAL ================= -->
+
+            <section class="page" id="page-manual">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>User Manual</h1>
+                        <p>A simple guide to using the instructor portal. Tap a topic to open it.</p>
+                    </div>
+                </div>
+
+                <div class="mn-quick">
+                    <h2>Quick start - reserve a room in 4 steps</h2>
+                    <ol>
+                        <li><span class="mn-num">1</span>Open <b>Room Calendar</b> and check the room is free.</li>
+                        <li><span class="mn-num">2</span>Open <b>Make Reservation</b> and choose the room.</li>
+                        <li><span class="mn-num">3</span>Set start time, units and click your class dates.</li>
+                        <li><span class="mn-num">4</span>Tap <b>Confirm Reservation</b>. Done!</li>
+                    </ol>
+                </div>
+
+                <div class="mn-list">
+                    <details class="mn-sec"><summary><i data-lucide="log-in"></i><span>1. Create an account and sign in</span></summary><div class="mn-body"><p class="mn-intro">Do this once, then sign in whenever you need to reserve a room.</p><ol class="mn-steps"><li><span class="mn-num">1</span><div><strong>Create your account</strong><p>On the sign-in page, tap "Create Account". Fill in your name, Employee ID, department and email. Contact number is optional.</p></div></li><li><span class="mn-num">2</span><div><strong>Choose a strong password</strong><p>Watch the colored bar under the password box. Make it green ("Strong") by using at least 8 characters with a capital letter, a small letter, a number and a symbol (like ! @ #). Do not use your email or Employee ID inside it.</p></div></li><li><span class="mn-num">3</span><div><strong>Sign in</strong><p>Type your Employee ID or your email, then your password. Tick "Remember me" on your own phone or computer only.</p></div></li><li><span class="mn-num">4</span><div><strong>Forgot your password?</strong><p>Tap "Forgot password?", enter your email, and we send a 6-digit code. Type the code and choose a new strong password.</p></div></li></ol><div class="mn-tip"><i data-lucide="lightbulb"></i><ul><li>Use the eye icon in the password box to see what you typed.</li><li>Never share your password or reset code.</li></ul></div></div></details>
+                    <details class="mn-sec"><summary><i data-lucide="layout-dashboard"></i><span>2. Dashboard (your home page)</span></summary><div class="mn-body"><p class="mn-intro">A quick summary of your account.</p><ol class="mn-steps"><li><span class="mn-num">1</span><div><strong>See your numbers</strong><p>The cards show your total reservations, upcoming classes, unread notifications and available classrooms.</p></div></li><li><span class="mn-num">2</span><div><strong>Jump to what you need</strong><p>Use the buttons and "View All" links to go straight to rooms or your reservations.</p></div></li></ol><button type="button" class="btn-outline mn-go" data-page="dashboard">Open this page</button></div></details>
+                    <details class="mn-sec"><summary><i data-lucide="building-2"></i><span>3. Browse classrooms</span></summary><div class="mn-body"><p class="mn-intro">Find a room that fits your class.</p><ol class="mn-steps"><li><span class="mn-num">1</span><div><strong>Open "Browse Classrooms"</strong><p>Choose it from the menu on the left (on a phone, tap the menu button first).</p></div></li><li><span class="mn-num">2</span><div><strong>Check the details</strong><p>Each card shows the building, floor, capacity (how many students fit) and facilities such as projector or air-conditioning.</p></div></li><li><span class="mn-num">3</span><div><strong>Reserve it</strong><p>Tap the reserve button on a room card. The reservation form opens with that room already chosen.</p></div></li></ol><button type="button" class="btn-outline mn-go" data-page="classrooms">Open this page</button></div></details>
+                    <details class="mn-sec"><summary><i data-lucide="calendar-days"></i><span>4. Room Calendar - check if a room is free</span></summary><div class="mn-body"><p class="mn-intro">Always look here first so you do not pick a taken time.</p><ol class="mn-steps"><li><span class="mn-num">1</span><div><strong>Pick a classroom and a date</strong><p>Choose the room and the day you want.</p></div></li><li><span class="mn-num">2</span><div><strong>Read the schedule</strong><p>You will see the hours already reserved and who reserved them. Any hour not listed is free.</p></div></li></ol><div class="mn-tip"><i data-lucide="lightbulb"></i><ul><li>The room cannot be double-booked. If your time overlaps another reservation, the system will refuse it.</li></ul></div><button type="button" class="btn-outline mn-go" data-page="calendar">Open this page</button></div></details>
+                    <details class="mn-sec"><summary><i data-lucide="calendar-plus"></i><span>5. Make a reservation</span></summary><div class="mn-body"><p class="mn-intro">Reserve one room for one or many class days at once.</p><ol class="mn-steps"><li><span class="mn-num">1</span><div><strong>Choose the classroom</strong><p>Select the room from the list.</p></div></li><li><span class="mn-num">2</span><div><strong>Enter the number of students</strong><p>It must not be more than the room capacity.</p></div></li><li><span class="mn-num">3</span><div><strong>Choose Subject Units</strong><p>1 unit = 1 hour. A 3-unit subject needs 3 hours each class day. "Total Hours" fills in by itself.</p></div></li><li><span class="mn-num">4</span><div><strong>Set the Start Time</strong><p>The end time is worked out for you. Rooms can be reserved from 7:00 AM to 9:00 PM.</p></div></li><li><span class="mn-num">5</span><div><strong>Click your class dates</strong><p>Tap every day your subject meets. You can pick many dates (up to 31). Check the "Schedule" preview below.</p></div></li><li><span class="mn-num">6</span><div><strong>Fill in the details</strong><p>Type the subject or course, choose the purpose (Regular Class, Lecture, Exam, etc.) and add notes if you want.</p></div></li><li><span class="mn-num">7</span><div><strong>Tap "Confirm Reservation"</strong><p>If the room is free on all chosen dates, it is confirmed right away and you get a notification.</p></div></li></ol><div class="mn-tip"><i data-lucide="lightbulb"></i><ul><li>If one date is already taken, nothing is saved. Remove or change that date and try again.</li><li>You cannot reserve a date that has already passed.</li></ul></div><button type="button" class="btn-outline mn-go" data-page="reservation">Open this page</button></div></details>
+                    <details class="mn-sec"><summary><i data-lucide="clipboard-list"></i><span>6. My Reservations - view or cancel</span></summary><div class="mn-body"><p class="mn-intro">See your upcoming classes.</p><ol class="mn-steps"><li><span class="mn-num">1</span><div><strong>Open "My Reservations"</strong><p>Your confirmed upcoming reservations are listed here.</p></div></li><li><span class="mn-num">2</span><div><strong>Cancel if needed</strong><p>Tap Cancel, type the reason, and confirm. The administrator is notified and the room becomes free for others.</p></div></li></ol><div class="mn-tip"><i data-lucide="lightbulb"></i><ul><li>Cancel as early as you can so other instructors can use the room.</li></ul></div><button type="button" class="btn-outline mn-go" data-page="myReservations">Open this page</button></div></details>
+                    <details class="mn-sec"><summary><i data-lucide="history"></i><span>7. Reservation History</span></summary><div class="mn-body"><p class="mn-intro">Finished and cancelled reservations are kept here.</p><ol class="mn-steps"><li><span class="mn-num">1</span><div><strong>Open "Reservation History"</strong><p>Use the tabs: History, Archived and Trash.</p></div></li><li><span class="mn-num">2</span><div><strong>Tidy up</strong><p>Select old items and move them to Archived (keep for later) or Trash. Items in Trash can be restored, or deleted for good.</p></div></li></ol><div class="mn-tip"><i data-lucide="lightbulb"></i><ul><li>Deleting from your history does not stop the administrator from keeping official records.</li></ul></div><button type="button" class="btn-outline mn-go" data-page="history">Open this page</button></div></details>
+                    <details class="mn-sec"><summary><i data-lucide="bell"></i><span>8. Notifications</span></summary><div class="mn-body"><p class="mn-intro">Messages about your reservations.</p><ol class="mn-steps"><li><span class="mn-num">1</span><div><strong>Watch the red number</strong><p>It shows how many unread messages you have.</p></div></li><li><span class="mn-num">2</span><div><strong>Read them</strong><p>You get a message when a reservation is confirmed or cancelled, when the administrator replies to your report, and 15 minutes before your class starts.</p></div></li><li><span class="mn-num">3</span><div><strong>Keep it clean</strong><p>Archive or delete messages you no longer need.</p></div></li></ol><button type="button" class="btn-outline mn-go" data-page="notifications">Open this page</button></div></details>
+                    <details class="mn-sec"><summary><i data-lucide="message-square-warning"></i><span>9. Report a problem or send feedback</span></summary><div class="mn-body"><p class="mn-intro">Tell the administrator about broken equipment, ideas or concerns.</p><ol class="mn-steps"><li><span class="mn-num">1</span><div><strong>Open "Report / Feedback"</strong><p>Choose the type: Problem Report, Feedback or Suggestion.</p></div></li><li><span class="mn-num">2</span><div><strong>Pick the classroom (if it applies)</strong><p>Then type a short title and your message.</p></div></li><li><span class="mn-num">3</span><div><strong>Send it</strong><p>Tap submit. When the administrator replies, you get a notification and can read the answer on the same page.</p></div></li></ol><button type="button" class="btn-outline mn-go" data-page="feedback">Open this page</button></div></details>
+                    <details class="mn-sec"><summary><i data-lucide="user-round"></i><span>10. My Profile</span></summary><div class="mn-body"><p class="mn-intro">Keep your information up to date.</p><ol class="mn-steps"><li><span class="mn-num">1</span><div><strong>Update your details</strong><p>Change your name, department, email, contact number or profile photo, then save.</p></div></li><li><span class="mn-num">2</span><div><strong>Email reminders</strong><p>Switch the reminder on or off. When on, we email you 15 minutes before your class begins.</p></div></li></ol><div class="mn-tip"><i data-lucide="lightbulb"></i><ul><li>Your Employee ID cannot be changed here. Contact the administrator if it is wrong.</li></ul></div><button type="button" class="btn-outline mn-go" data-page="profile">Open this page</button></div></details>
+                </div>
+
+                <h2 class="mn-h2">Common questions</h2>
+                <div class="mn-list">
+                    <details class="mn-faq"><summary>I cannot sign in.</summary><p>Check that you typed your Employee ID or email correctly and that Caps Lock is off. If you forgot your password, use "Forgot password?". If it still fails, your account may be inactive - contact the administrator.</p></details><details class="mn-faq"><summary>The system says the room is already reserved.</summary><p>Another instructor has that time. Open Room Calendar, find a free hour or choose another room.</p></details><details class="mn-faq"><summary>I did not get the reset code email.</summary><p>Wait a minute, check your Spam or Junk folder, then request a new code.</p></details><details class="mn-faq"><summary>Can I change a reservation?</summary><p>Cancel it from My Reservations, then make a new one with the correct date or time.</p></details><details class="mn-faq"><summary>Why can't I reserve after 9:00 PM?</summary><p>Classrooms can only be reserved from 7:00 AM to 9:00 PM.</p></details><details class="mn-faq"><summary>I am being logged out.</summary><p>For your safety you are signed out after 8 hours. Just sign in again.</p></details>
+                </div>
+
+                <p class="mn-foot">Still need help? Open <b>Report / Feedback</b> and send a message to the administrator.</p>
+
+            </section>
+
+            <!-- ================= PROFILE ================= -->
+
+            <section class="page" id="page-profile">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>My Profile</h1>
+                        <p>Manage your instructor information.</p>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <form id="profileForm">
+
+                        <div class="profile-photo-row">
+                            <div class="profile-avatar" id="profileAvatar">I</div>
+                            <div>
+                                <label class="btn-outline photo-upload-btn" for="profilePhotoFile">
+                                    <i data-lucide="camera"></i> Upload Picture
+                                </label>
+                                <input type="file" id="profilePhotoFile" accept="image/png,image/jpeg,image/webp" hidden>
+                                <small class="muted photo-note">JPG, PNG or WebP. Resized automatically. Click Save Changes to keep it.</small>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="profileName" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Employee ID</label>
+                                <input type="text" id="profileEmployeeID" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Department</label>
+                                <input type="text" id="profileDepartment" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="profileEmail" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Contact Number</label>
+                                <input type="tel" id="profileContact">
+                            </div>
+                        </div>
+
+                        <label class="reminder-opt" style="display:flex;align-items:flex-start;gap:10px;margin:6px 0 14px;cursor:pointer;font-size:14px;line-height:1.45">
+                            <input type="checkbox" id="profileReminders" checked style="width:18px;height:18px;margin-top:2px;flex-shrink:0">
+                            <span><strong>Email me a reminder 15 minutes before my reserved class starts</strong><br>
+                            <small class="muted">Sent to your email address above, one email per reservation.</small></span>
+                        </label>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Save Changes</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </section>
+
+        </div>
+
+        <footer class="footer">
+            © <span id="currentYear"></span> ClassroomReserve. Classroom Reservation System.
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- ================= CANCEL RESERVATION MODAL ================= -->
+
+<div class="modal hidden" id="cancelModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Cancel Reservation</h2>
+            <button class="icon-btn" id="closeCancelModal">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <p class="muted">Are you sure you want to cancel this reservation?</p>
+
+        <form id="cancelForm">
+            <input type="hidden" id="cancelReservationID">
+
+            <div class="form-group">
+                <label>Reason for Cancellation *</label>
+                <textarea id="cancelReason" rows="4" required placeholder="Please explain why you are cancelling..."></textarea>
+            </div>
+
+            <div class="availability-notice">
+                <i data-lucide="bell"></i>
+                The administrator will be notified when you cancel this booking.
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-outline" id="cancelBackBtn">Go Back</button>
+                <button type="submit" class="btn-danger">Confirm Cancellation</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ================= DELETE REPORT / FEEDBACK MODAL ================= -->
+
+<div class="modal hidden" id="deleteFeedbackModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Delete Report / Feedback</h2>
+            <button type="button" class="icon-btn" id="closeDeleteFeedback">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <p class="muted" id="deleteFeedbackName"></p>
+
+        <form id="deleteFeedbackForm">
+            <input type="hidden" id="deleteFeedbackID">
+
+            <div class="form-group">
+                <label>Reason for Deleting *</label>
+                <textarea id="deleteFeedbackReason" rows="4" required maxlength="500" placeholder="Please explain why you are deleting this..."></textarea>
+            </div>
+
+            <div class="availability-notice">
+                <i data-lucide="bell"></i>
+                This will also be removed from the administrator's list. The administrator will be notified with your reason.
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-outline" id="deleteFeedbackBack">Go Back</button>
+                <button type="submit" class="btn-danger">Confirm Delete</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ================= ROOM DETAILS MODAL ================= -->
+
+<div class="modal hidden" id="roomModal">
+    <div class="modal-content room-modal-content">
+        <button class="icon-btn modal-close" id="closeRoomModal">
+            <i data-lucide="x"></i>
+        </button>
+        <div id="roomModalContent"></div>
+    </div>
+</div>
+
+<!-- ================= MESSAGE ================= -->
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="script.js"></script>
+<script>
+/* Show / hide password button for every password field.
+   Works on phones, tablets and desktop. Shared by admin.html and instructor.html. */
+(function () {
+    "use strict";
+
+    var EYE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    var EYE_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19c-6.4 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.4 10.4 0 0 1 12 4c6.4 0 10 7 10 7a18.6 18.6 0 0 1-2.16 3.19M14.12 14.12A3 3 0 1 1 9.88 9.88"/><path d="M1 1l22 22"/></svg>';
+
+    var style = document.createElement("style");
+    style.textContent =
+        ".pw-wrap{position:relative;display:block;width:100%}" +
+        ".pw-wrap>input{display:block;padding-right:48px!important}" +
+        ".pw-toggle{position:absolute;top:0;right:0;height:100%;width:48px;padding:0;border:0;" +
+        "background:transparent;color:#6b7280;display:flex;align-items:center;justify-content:center;" +
+        "cursor:pointer;border-radius:0 8px 8px 0;-webkit-tap-highlight-color:transparent}" +
+        ".pw-toggle:hover,.pw-toggle:focus-visible,.pw-toggle[aria-pressed=true]{color:#24855B}" +
+        ".pw-toggle:focus-visible{outline:2px solid #24855B;outline-offset:-2px}" +
+        ".pw-wrap input::-ms-reveal,.pw-wrap input::-ms-clear{display:none}";
+    document.head.appendChild(style);
+
+    function setVisible(input, btn, show) {
+        input.type = show ? "text" : "password";
+        btn.innerHTML = show ? EYE_OFF : EYE;
+        btn.setAttribute("aria-pressed", show ? "true" : "false");
+        btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    }
+
+    function enhance(input) {
+        if (input.dataset.pwToggle) return;
+        input.dataset.pwToggle = "1";
+
+        var wrap = document.createElement("div");
+        wrap.className = "pw-wrap";
+        input.parentNode.insertBefore(wrap, input);
+        wrap.appendChild(input);
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pw-toggle";
+        btn.tabIndex = 0;
+        wrap.appendChild(btn);
+        setVisible(input, btn, false);
+
+        input.setAttribute("autocapitalize", "off");
+        input.setAttribute("autocorrect", "off");
+        input.setAttribute("spellcheck", "false");
+
+        // keep the keyboard open on phones when tapping the eye
+        btn.addEventListener("pointerdown", function (e) { e.preventDefault(); });
+        btn.addEventListener("click", function () {
+            setVisible(input, btn, input.type === "password");
+        });
+    }
+
+    function scan(root) {
+        (root || document).querySelectorAll('input[type="password"]').forEach(enhance);
+    }
+
+    scan();
+
+    // password fields that are added later (pop-ups, etc.)
+    new MutationObserver(function () { scan(); }).observe(document.body, {childList: true, subtree: true});
+})();
+</script>
+<script>
+    lucide.createIcons();
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
