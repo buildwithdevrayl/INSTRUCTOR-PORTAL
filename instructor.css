@@ -2382,3 +2382,117 @@ html[data-theme="dark"] .mn-quick, html[data-theme="dark"] .mn-sec, html[data-th
 .mn-intro { font-size: 14.5px; line-height: 1.6; }
 .mn-h2 { font-size: 20px; font-weight: 800; letter-spacing: -.2px; }
 @media (max-width: 600px) { .mn-quick { padding: 16px; } .mn-quick ol { grid-template-columns: 1fr; } .mn-quick li { flex-direction: row; align-items: center; } }
+/* ===== Room calendar: Pending approval (manual mode) - high visibility ===== */
+.legend-dot.pending { background: #FF8A00; box-shadow: 0 0 0 2px #FFD08A; }
+.time-slot { --slot-pending:#FFB020; }
+html[data-theme="dark"] .time-slot { --slot-pending:#E08A00; }
+.time-slot.pending,
+.time-slot.pending:hover {
+    background: repeating-linear-gradient(45deg, #FFB020 0 10px, #FFC95C 10px 20px);
+    border: 2px dashed #B35F00;
+    color: #4A2800;
+    font-weight: 700;
+    cursor: not-allowed;
+}
+html[data-theme="dark"] .time-slot.pending,
+html[data-theme="dark"] .time-slot.pending:hover {
+    background: repeating-linear-gradient(45deg, #B36A00 0 10px, #CC7E0A 10px 20px);
+    border: 2px dashed #FFC95C;
+    color: #FFF3D6;
+}
+/* "Pending approval" badge in the Reserved times list (calendar only) */
+.reserved-row .status-pending {
+    background: #FF8A00;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 0 0 2px #FFD08A;
+}
+html[data-theme="dark"] .reserved-row .status-pending {
+    background: #E08A00;
+    color: #1A1100;
+    box-shadow: 0 0 0 2px #7A4B00;
+}
+#calModeNote { margin-bottom: 14px; font-size: 13px; }
+
+/* ===== Room calendar: vivid colors for every state ===== */
+#page-calendar .time-slot {
+    --slot-free:#BFF0D4; --slot-booked:#F25C5C; --slot-pending:#FFB020; --slot-done:#A9B8C6;
+    font-weight: 600;
+}
+html[data-theme="dark"] #page-calendar .time-slot {
+    --slot-free:#0F5A3A; --slot-booked:#C62F3A; --slot-pending:#E08A00; --slot-done:#46606F;
+}
+
+/* Available - green */
+#page-calendar .time-slot {
+    background: #BFF0D4; border: 2px solid #1FAF6B; color: #0B5A37;
+}
+#page-calendar .time-slot:hover:not(.booked):not(.pending):not(.done):not(.partial) {
+    background: #9DE5BC; border-color: #0E8A4F; color: #08472B;
+}
+html[data-theme="dark"] #page-calendar .time-slot {
+    background: #0F5A3A; border-color: #3FD18A; color: #B8F5D6;
+}
+
+/* Reserved (confirmed) - red */
+#page-calendar .time-slot.booked,
+#page-calendar .time-slot.booked:hover {
+    background: #F25C5C; border: 2px solid #B71C1C; color: #fff; cursor: not-allowed;
+}
+html[data-theme="dark"] #page-calendar .time-slot.booked,
+html[data-theme="dark"] #page-calendar .time-slot.booked:hover {
+    background: #C62F3A; border-color: #FF8A8A; color: #fff;
+}
+
+/* Pending approval - orange stripes */
+#page-calendar .time-slot.pending,
+#page-calendar .time-slot.pending:hover {
+    background: repeating-linear-gradient(45deg, #FFB020 0 10px, #FFC95C 10px 20px);
+    border: 2px dashed #B35F00; color: #4A2800; font-weight: 700; cursor: not-allowed;
+}
+html[data-theme="dark"] #page-calendar .time-slot.pending,
+html[data-theme="dark"] #page-calendar .time-slot.pending:hover {
+    background: repeating-linear-gradient(45deg, #B36A00 0 10px, #CC7E0A 10px 20px);
+    border: 2px dashed #FFC95C; color: #FFF3D6;
+}
+
+/* Completed - slate blue */
+#page-calendar .time-slot.done,
+#page-calendar .time-slot.done:hover {
+    background: #A9B8C6; border: 2px solid #5F7487; color: #1F2D39; cursor: not-allowed;
+}
+html[data-theme="dark"] #page-calendar .time-slot.done,
+html[data-theme="dark"] #page-calendar .time-slot.done:hover {
+    background: #46606F; border-color: #8FB0C4; color: #E3EEF5;
+}
+
+/* Selected - bright blue */
+#page-calendar .time-slot.selected,
+#page-calendar .time-slot.selected:hover {
+    background: #2563EB; border: 2px solid #1239A8; color: #fff;
+    box-shadow: 0 0 0 3px #BBD0FF;
+}
+html[data-theme="dark"] #page-calendar .time-slot.selected {
+    background: #3B82F6; border-color: #BBD0FF; color: #fff; box-shadow: 0 0 0 3px #1E3A8A;
+}
+
+/* Partly reserved: keep the gradient, make the text readable */
+#page-calendar .time-slot.partial,
+#page-calendar .time-slot.partial:hover { border: 2px solid #D94F4F; color: #3A0D0D; font-weight: 700; }
+html[data-theme="dark"] #page-calendar .time-slot.partial,
+html[data-theme="dark"] #page-calendar .time-slot.partial:hover { border-color: #FF8A8A; color: #fff; }
+
+/* Legend dots match the slots */
+.calendar-legend { font-weight: 600; }
+.legend-dot { width: 13px; height: 13px; border: 2px solid transparent; }
+.legend-dot.available { background: #BFF0D4; border-color: #1FAF6B; }
+.legend-dot.booked    { background: #F25C5C; border-color: #B71C1C; }
+.legend-dot.pending   { background: #FFB020; border-color: #B35F00; box-shadow: none; }
+.legend-dot.done      { background: #A9B8C6; border-color: #5F7487; }
+.legend-dot.selected  { background: #2563EB; border-color: #1239A8; }
+
+/* Status badges in the Reserved times list */
+.reserved-row .status-confirmed { background: #1FAF6B; color: #fff; font-weight: 700; }
+.reserved-row .status-completed { background: #5F7487; color: #fff; font-weight: 700; }
+html[data-theme="dark"] .reserved-row .status-confirmed { background: #2FBF7B; color: #04200F; }
+html[data-theme="dark"] .reserved-row .status-completed { background: #8FB0C4; color: #0E1A22; }
