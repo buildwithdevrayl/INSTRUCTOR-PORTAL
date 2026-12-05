@@ -682,15 +682,22 @@ async function getBookedFor(roomId, date) {
         String(r.RoomID) === String(roomId) && r.Date === date
     );
 
-    const seen = new Set();
-    return [...fromServer, ...mine]
+    // De-duplicate, but keep the Status (Pending / Confirmed) from whichever copy has it
+    const byKey = new Map();
+    [...fromServer, ...mine]
         .filter(r => String(r.Status || "").toLowerCase() !== "cancelled" && r.StartTime && r.EndTime)
-        .filter(r => {
+        .forEach(r => {
             const key = `${r.Date}|${r.StartTime}|${r.EndTime}`;
-            if (seen.has(key)) return false;
-            seen.add(key);
-            return true;
+            const old = byKey.get(key);
+            if (!old) byKey.set(key, {...r});
+            else if (!old.Status && r.Status) old.Status = r.Status;
         });
+    return [...byKey.values()];
+}
+
+/* A reservation waiting for the administrator (manual approval mode) */
+function isPendingRes(r) {
+    return String(r.Status || "").toLowerCase() === "pending";
 }
 
 /* The instructor's OWN active reservations on a date, in ANY classroom.
@@ -949,6 +956,25 @@ function applyResSettings() {
         bar.textContent = "New reservations need administrator approval. You will be notified once it is decided.";
     } else {
         bar.className = "res-banner hidden";
+    }
+    // Room Calendar note: explains what the colors mean in the current mode
+    const legend = document.querySelector("#page-calendar .calendar-legend");
+    if (legend) {
+        let note = $("calModeNote");
+        if (!note) {
+            note = document.createElement("div");
+            note.id = "calModeNote";
+            legend.parentNode.insertBefore(note, legend);
+        }
+        if (resSettings.mode === "Manual") {
+            note.className = "res-banner pending";
+            note.style.cssText = "background:#FF8A00;color:#fff;border:1px solid #B35F00";
+            note.textContent = "Manual approval is on. New bookings show as \"Pending approval\" (amber) until the administrator decides. Pending times are still held and cannot be taken.";
+        } else {
+            note.className = "res-banner";
+            note.style.cssText = "background:#E1F7EB;color:#11824E;border:1px solid #B7E6CD";
+            note.textContent = "Automatic approval is on. New bookings are confirmed right away and show as Reserved.";
+        }
     }
     form.querySelectorAll("input,select,textarea,button").forEach(el => {
         if (!resSettings.open) { el.dataset.rsOff = "1"; el.disabled = true; }
@@ -2211,7 +2237,8 @@ $("checkCalendarBtn").onclick = async () => {
                 .map(r => ({
                     s: Math.max(hs, toMin(r.StartTime)),
                     e: Math.min(he, toMin(r.EndTime)),
-                    done: isDone(r)
+                    done: isDone(r),
+                    pending: isPendingRes(r)
                 }))
                 .filter(p => p.s < p.e)
                 .sort((a, b) => a.s - b.s);
@@ -2220,7 +2247,7 @@ $("checkCalendarBtn").onclick = async () => {
             const merged = [];
             pieces.forEach(p => {
                 const last = merged[merged.length - 1];
-                if (last && p.s <= last.e) { last.e = Math.max(last.e, p.e); last.done = last.done && p.done; }
+                if (last && p.s <= last.e) { last.e = Math.max(last.e, p.e); last.done = last.done && p.done; last.pending = last.pending && p.pending; }
                 else merged.push({...p});
             });
 
@@ -2233,6 +2260,7 @@ $("checkCalendarBtn").onclick = async () => {
             const full = occupied && free.length === 0;
             const partial = occupied && !full;
             const completed = full && merged.every(p => p.done);
+            const allPending = full && merged.every(p => p.pending);
 
             // colour only the reserved part of the hour (left = :00, right = :60)
             let style = "";
@@ -2242,7 +2270,7 @@ $("checkCalendarBtn").onclick = async () => {
                 merged.forEach(p => {
                     const from = ((p.s - hs) / 60 * 100).toFixed(2);
                     const to = ((p.e - hs) / 60 * 100).toFixed(2);
-                    const col = p.done ? "var(--slot-done)" : "var(--slot-booked)";
+                    const col = p.done ? "var(--slot-done)" : p.pending ? "var(--slot-pending)" : "var(--slot-booked)";
                     if (from > pos) stops.push(`var(--slot-free) ${pos}%, var(--slot-free) ${from}%`);
                     stops.push(`${col} ${from}%, ${col} ${to}%`);
                     pos = to;
@@ -2252,6 +2280,7 @@ $("checkCalendarBtn").onclick = async () => {
             }
 
             const label = completed ? "Completed"
+                        : allPending ? "Pending approval"
                         : full ? "Reserved"
                         : partial ? "Partly reserved"
                         : "Available";
@@ -2261,7 +2290,7 @@ $("checkCalendarBtn").onclick = async () => {
                 : "";
 
             slots.push(`
-                <div class="time-slot ${completed ? "done" : full ? "booked" : partial ? "partial" : ""}"${style}>
+                <div class="time-slot ${completed ? "done" : allPending ? "pending" : full ? "booked" : partial ? "partial" : ""}"${style}>
                     ${formatTime(`${pad2(hour)}:00`)} - ${formatTime(`${pad2(hour+1)}:00`)}
                     <br>${label}${freeText}
                 </div>
@@ -2279,7 +2308,9 @@ $("checkCalendarBtn").onclick = async () => {
                             ${r.Subject ? " · " + escapeHTML(r.Subject) : ""}
                             ${r.Purpose ? " · " + escapeHTML(r.Purpose) : ""}
                         </span>
-                        ${isDone(r) ? `<span class="status status-completed">Completed</span>` : ""}
+                        ${isDone(r) ? `<span class="status status-completed">Completed</span>`
+                            : isPendingRes(r) ? `<span class="status status-pending">Pending approval</span>`
+                            : `<span class="status status-confirmed">Confirmed</span>`}
                     </div>`).join("")}
             </div>` : "";
 
