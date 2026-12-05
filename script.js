@@ -162,7 +162,9 @@ html[data-theme="dark"] .admin-filters select,
 html[data-theme="dark"] .fb-card textarea { background: #101914; border-color: var(--d-border); }
 
 html[data-theme="dark"] .admin-sidebar { background: #0B1511; border-right: 1px solid var(--d-border); }
-html[data-theme="dark"] .admin-toast { background: #1C2924; border: 1px solid var(--d-border); }
+html[data-theme="dark"] .admin-toast.success { background: #14573B; border-color: #3FBF86; }
+html[data-theme="dark"] .admin-toast.info { background: #7A5214; border-color: #E0B15E; }
+html[data-theme="dark"] .admin-toast.error { background: #8E2A2E; border-color: #E06A6E; }
 html[data-theme="dark"] .admin-modal { background: rgba(0, 0, 0, .7); }
 
 html[data-theme="dark"] .admin-outline,
@@ -236,9 +238,9 @@ html[data-theme="dark"] .schedule-preview,
 html[data-theme="dark"] .feedback-card { background: var(--d-surface); }
 
 html[data-theme="dark"] .sidebar { background: #0B1511; border-right: 1px solid var(--d-border); }
-html[data-theme="dark"] .toast { background: #1C2924; border: 1px solid var(--d-border); }
-html[data-theme="dark"] .toast.success { background: #14573B; border-color: #1F7A54; }
-html[data-theme="dark"] .toast.error { background: #6B2326; border-color: #8E3236; }
+html[data-theme="dark"] .toast.success { background: #14573B; border-color: #3FBF86; }
+html[data-theme="dark"] .toast.info { background: #7A5214; border-color: #E0B15E; }
+html[data-theme="dark"] .toast.error { background: #8E2A2E; border-color: #E06A6E; }
 html[data-theme="dark"] .modal { background: rgba(0, 0, 0, .7); }
 html[data-theme="dark"] .empty-state { border-color: #2F4A3D; }
 html[data-theme="dark"] .breadcrumb strong { color: var(--d-text); }
@@ -509,18 +511,64 @@ async function apiGet(action, params = {}) {
     return result;
 }
 
-function toast(message, type = "success", duration = 3500) {
+/* POP-UP MESSAGE (toast): big, centered at the top, always above everything,
+   with an icon, a close button and a countdown bar. */
+const TOAST_ICONS = {
+    success:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>',
+    info:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3.2 2"/></svg>',
+    error:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>'
+};
+
+function toast(message, type = "success", duration = 5000) {
     const el = $("toast");
     if (!el) return;
 
-    el.textContent = message;
-    el.className = `toast ${type}`;
+    const kind = type === "error" ? "error" : type === "info" ? "info" : "success";
+    if (kind === "error" && duration < 7000) duration = 7000;
+    if (kind === "info" && duration < 7000) duration = 7000;
+
+    el.innerHTML =
+        '<span class="toast-icon">' + TOAST_ICONS[kind] + '</span>' +
+        '<span class="toast-text"></span>' +
+        '<button type="button" class="toast-close" aria-label="Close message">&times;</button>' +
+        '<span class="toast-bar"></span>';
+
+    el.querySelector(".toast-text").textContent = message;
+    el.querySelector(".toast-bar").style.animationDuration = duration + "ms";
+    el.querySelector(".toast-close").onclick = () => {
+        clearTimeout(window.toastTimer);
+        el.classList.add("hidden");
+    };
+
+    el.setAttribute("role", kind === "error" ? "alert" : "status");
+    el.setAttribute("aria-live", kind === "error" ? "assertive" : "polite");
+    el.className = "toast " + kind;
+    void el.offsetWidth;                       // restart the animation every time
 
     clearTimeout(window.toastTimer);
-    window.toastTimer = setTimeout(() => {
-        el.classList.add("hidden");
-    }, duration);
+    window.toastTimer = setTimeout(() => el.classList.add("hidden"), duration);
 }
+
+/* CLEAN NAMES: "  pedro   dela CRUZ " -> "Pedro Dela Cruz",
+   "computer enginerring" -> "Computer Enginerring" (extra spaces removed, every word
+   starts with a capital letter). Short ALL-CAPS words in a department (IT, ICT, BSIT)
+   are kept. Spelling is not changed. */
+function tidyText(value, isDepartment) {
+    const small = ["of", "and", "in", "the", "for", "on", "at", "to"];
+
+    return String(value || "").replace(/\s+/g, " ").trim().split(" ").map((word, i) => {
+        if (/^(ii|iii|iv)$/i.test(word)) return word.toUpperCase();                    // Jr. II, III, IV
+        if (isDepartment && /^[A-Z]{2,4}$/.test(word)) return word;                    // IT, ICT, BSIT
+        if (isDepartment && i > 0 && small.includes(word.toLowerCase())) return word.toLowerCase();
+
+        // capital after the start of the word and after - ' . ( /   (O'Neil, Anne-Marie)
+        return word.toLowerCase().replace(/(^|[-'\u2019.(\/])([a-z\u00e0-\u00ff])/g,
+            (m, sep, ch) => sep + ch.toUpperCase());
+    }).join(" ");
+}
+
+const tidyName = v => tidyText(v, false);
+const tidyDepartment = v => tidyText(v, true);
 
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -861,12 +909,23 @@ function navigate(page) {
 
 function clearSession() {
     DRAFT.clear();
-    ["cr_token", "cr_user", PAGE_KEY].forEach(k => {
+    ["cr_token", "cr_user", "cr_boot", PAGE_KEY].forEach(k => {
         sessionStorage.removeItem(k);
         localStorage.removeItem(k);
     });
     instructorToken = "";
     instructorUser = null;
+}
+
+
+/* FAST START: the last data is saved on this device and shown instantly on the
+   next visit while the fresh data loads in the background. */
+function bootStore() { return sessionStorage.getItem("cr_token") ? sessionStorage : localStorage; }
+function saveBoot(data) {
+    try { bootStore().setItem("cr_boot", JSON.stringify({uid: instructorUser && instructorUser.id, data})); } catch (e) {}
+}
+function readBoot() {
+    try { return JSON.parse(readStored("cr_boot") || "null"); } catch (e) { return null; }
 }
 
 let dataVer = "";
@@ -897,15 +956,54 @@ function applyResSettings() {
     });
 }
 
+function applyBootstrap(data) {
+    dataVer = data.ver || "";
+
+    rooms = data.rooms || [];
+    reservations = (data.reservations || []).map(normRes);
+    notifications = data.notifications || [];
+    if (data.settings) {
+        const before = resSettings, after = data.settings;
+        if (window.resSettingsSeen && (before.open !== after.open || before.mode !== after.mode)) {
+            toast(!after.open
+                ? "Reservations are now CLOSED. " + (after.message || "")
+                : after.mode === "Manual"
+                    ? "Reservations are open. New bookings now need administrator approval."
+                    : "Reservations are open. New bookings are confirmed automatically.", "info", 8000);
+        }
+        window.resSettingsSeen = true;
+        resSettings = after;
+    }
+
+    renderRooms();
+    renderReservations();
+    renderHistory();
+    renderNotifications();
+    renderDashboard(data.dashboard);
+
+    populateRoomSelects();
+    applyResSettings();
+}
+
 async function loadAll(opts = {}) {
     try {
         let data;
+        let fromCache = false;
+
+        // show the last saved data at once, then refresh it quietly
+        if (!opts.silent && !dataVer) {
+            const saved = readBoot();
+            if (saved && saved.data && instructorUser && saved.uid === instructorUser.id) {
+                applyBootstrap(saved.data);
+                fromCache = true;
+            }
+        }
 
         try {
             // One request for everything (fast)
             // background refresh: send the version we have; the server answers
             // "unchanged" (a few bytes) when nothing new happened
-            data = await apiGet("getBootstrap", opts.silent && !opts.force && dataVer ? {since: dataVer} : {});
+            data = await apiGet("getBootstrap", (opts.silent || fromCache) && !opts.force && dataVer ? {since: dataVer} : {});
         } catch (error) {
             if (!/unknown action/i.test(error.message)) throw error;
 
@@ -932,21 +1030,8 @@ async function loadAll(opts = {}) {
             renderHistory();
             return;
         }
-        dataVer = data.ver || "";
-
-        rooms = data.rooms || [];
-        reservations = (data.reservations || []).map(normRes);
-        notifications = data.notifications || [];
-        if (data.settings) resSettings = data.settings;
-
-        renderRooms();
-        renderReservations();
-        renderHistory();
-        renderNotifications();
-        renderDashboard(data.dashboard);
-
-        populateRoomSelects();
-        applyResSettings();
+        applyBootstrap(data);
+        saveBoot(data);
     } catch (error) {
         if (!opts.silent) toast(error.message, "error");
 
@@ -1578,9 +1663,9 @@ $("instructorRegisterForm").addEventListener("submit", async e => {
 
     try {
         await apiPost("register", {
-            fullName:$("regName").value.trim() || "N/A",
+            fullName:tidyName($("regName").value) || "N/A",
             employeeID:$("regEmployeeID").value.trim(),
-            department:$("regDepartment").value.trim() || "N/A",
+            department:tidyDepartment($("regDepartment").value) || "N/A",
             email:$("regEmail").value.trim(),
             contact:$("regContact").value.trim() || "N/A",
             password:$("regPassword").value
@@ -1905,8 +1990,8 @@ $("reservationForm").addEventListener("reset", () => {
 /* Check the chosen room/date/time against existing reservations.
    Returns an error message string, or "" when the slot is free. */
 async function validateReservation(res) {
-    if (![1, 2, 3, 4].includes(res.units)) {
-        return "Subject units must be 1, 2, 3 or 4.";
+    if (![1, 2, 3, 4, 5].includes(res.units)) {
+        return "Subject units must be 1, 2, 3, 4 or 5.";
     }
 
     if (!res.roomId || !res.date || !res.startTime || !res.endTime) {
@@ -2024,8 +2109,15 @@ $("reservationForm").addEventListener("submit", async e => {
             }
         });
 
-        toast(result.message);
         const roomName = (rooms.find(r => r.RoomID === base.roomId) || {}).RoomName || "the classroom";
+        const dayWord = sessions.length + " day" + (sessions.length > 1 ? "s" : "");
+
+        // The pop-up follows what the server really did (Automatic or Manual approval)
+        if (result.pending) {
+            toast("Request sent for approval: " + roomName + ", " + dayWord + ". Status: Pending. The administrator must approve it. You will be notified.", "info", 9000);
+        } else {
+            toast("Reservation confirmed: " + roomName + ", " + dayWord + " booked.", "success", 6000);
+        }
         addLocalNotif(
             result.pending ? "Waiting for approval" : "Reservation submitted",
             `Your reservation for ${roomName} (${base.subject}) was submitted for ${sessions.length} day${sessions.length > 1 ? "s" : ""}.`,
@@ -2068,7 +2160,9 @@ $("cancelForm").addEventListener("submit", async e => {
         const reasonText = $("cancelReason").value.trim();
 
         await closeCancel();
-        toast(result.message);
+        toast(cancelledRes && cancelledRes.Status === "Pending"
+            ? "Request withdrawn. It was waiting for approval and the room is free again."
+            : "Reservation cancelled. The administrator has been notified.", "success", 6000);
         addLocalNotif(
             "Reservation cancelled",
             `You cancelled the reservation for ${cancelledRes ? describeRes(cancelledRes) : "your classroom"}. The administrator has been notified.` +
@@ -2272,8 +2366,8 @@ $("profileForm").addEventListener("submit", async e => {
     try {
         const result = await apiPost("updateProfile", {
             profile:{
-                fullName:$("profileName").value,
-                department:$("profileDepartment").value,
+                fullName:tidyName($("profileName").value),
+                department:tidyDepartment($("profileDepartment").value),
                 email:$("profileEmail").value,
                 contact:$("profileContact").value,
                 emailReminders:$("profileReminders") ? $("profileReminders").checked : true,
@@ -2566,6 +2660,13 @@ $("feedbackForm").addEventListener("submit", async e => {
     } finally {
         if (btn) btn.disabled = false;
     }
+});
+
+/* Clean the name and department when the box loses focus */
+[["regName", tidyName], ["profileName", tidyName],
+ ["regDepartment", tidyDepartment], ["profileDepartment", tidyDepartment]].forEach(([id, fn]) => {
+    const el = $(id);
+    if (el) el.addEventListener("blur", () => { el.value = fn(el.value); });
 });
 
 /* STARTUP */
